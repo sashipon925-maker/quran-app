@@ -1,0 +1,807 @@
+```html
+<!DOCTYPE html>
+<html lang="bn" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#064e3b" />
+  <title>কুরআন বোর্ড — ৩০ পারা, কায়দা, নামাজ ও ওজু শিক্ষা</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Hind Siliguri"', 'Inter', 'sans-serif'],
+            arabic: ['Amiri', 'serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background: radial-gradient(circle at top, #0d3629 0%, #061812 52%, #020a07 100%);
+      color: #ecfdf5;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .glass {
+      background: rgba(8, 34, 25, 0.82);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(52, 211, 153, 0.2);
+    }
+    .glass-hover:hover {
+      background: rgba(16, 62, 47, 0.9);
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+    .arch-frame {
+      border-radius: 999px 999px 16px 16px;
+    }
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(4, 18, 14, 0.65); }
+    ::-webkit-scrollbar-thumb { background: rgba(52, 211, 153, 0.35); border-radius: 9999px; }
+  </style>
+</head>
+<body class="font-sans antialiased pb-48 sm:pb-36">
+  <!-- Header with Quran Board + Geometric Arch SVG Logo & Portrait Slot -->
+  <header class="sticky top-0 z-30 glass border-b border-amber-300/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <div class="flex items-center gap-3.5">
+        <!-- Geometric Arch + Quran Board SVG Emblem -->
+        <div class="relative w-14 h-14 rounded-2xl bg-gradient-to-br from-emerald-500/25 via-emerald-900/60 to-amber-400/20 border border-amber-300/45 flex items-center justify-center shadow-lg shadow-emerald-950/80 shrink-0">
+          <svg viewBox="0 0 64 64" class="w-12 h-12" fill="none" aria-label="কুরআন বোর্ড লোগো">
+            <path d="M12 56V28C12 16.954 20.954 8 32 8C43.046 8 52 16.954 52 28V56" stroke="#fbbf24" stroke-width="2.2"/>
+            <path d="M32 16C24.5 13.5 17.5 14.5 14 18V45C17.5 41.5 24.5 40.5 32 43.5C39.5 40.5 46.5 41.5 50 45V18C46.5 14.5 39.5 13.5 32 16Z" fill="rgba(16,185,129,0.22)" stroke="#6ee7b7" stroke-width="2"/>
+            <path d="M32 16V43.5" stroke="#fcd34d" stroke-width="1.8"/>
+            <circle cx="32" cy="11" r="2.5" fill="#fbbf24"/>
+          </svg>
+        </div>
+
+        <!-- Embedded Portrait Frame Slot with Fallback SVG Avatar -->
+        <div class="flex items-center gap-2.5">
+          <div class="relative w-12 h-14 arch-frame overflow-hidden border-2 border-amber-300/60 bg-emerald-950 shrink-0 shadow-md">
+            <img
+              id="headerPortraitImg"
+              src="78265.png"
+              alt="প্রোফাইল লোগো"
+              class="w-full h-full object-cover hidden"
+            />
+            <svg id="headerPortraitFallback" viewBox="0 0 64 72" class="w-full h-full" fill="none" aria-label="ডিফল্ট প্রোফাইল">
+              <rect width="64" height="72" fill="#06281e"/>
+              <circle cx="32" cy="25" r="11" fill="#34d399" fill-opacity="0.35" stroke="#fbbf24" stroke-width="1.8"/>
+              <path d="M12 64C14 48 22 41 32 41C42 41 50 48 52 64" fill="#10b981" fill-opacity="0.3" stroke="#6ee7b7" stroke-width="1.8"/>
+            </svg>
+          </div>
+          <div>
+            <h1 class="text-lg sm:text-xl font-bold text-emerald-50 leading-tight">
+              কুরআন বোর্ড <span class="font-arabic text-amber-300 text-base sm:text-lg">القرآن الكريم</span>
+            </h1>
+            <p class="text-xs sm:text-sm text-emerald-200/75">
+              ৩০ পারা • কুরআন পাঠক • নূরানি কায়দা • নামাজ • ওজু
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Header Controls: Network Badge, Logo Upload Button, Qari Selector -->
+      <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+        <span id="netStatusBadge" class="px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">
+          যাচাই হচ্ছে...
+        </span>
+        <label
+          for="logoUploadInput"
+          class="cursor-pointer px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-400/15 hover:bg-amber-400/25 text-amber-200 border border-amber-300/40 transition"
+        >
+          🖼 লোগো ছবি বদলান
+        </label>
+        <input id="logoUploadInput" type="file" accept="image/*" class="hidden" />
+        <button
+          id="resetLogoBtn"
+          type="button"
+          class="px-2.5 py-2 rounded-xl text-xs font-medium bg-emerald-950/80 text-emerald-200/80 border border-emerald-400/20 hover:border-emerald-400/45 transition"
+        >
+          রিসেট
+        </button>
+        <label for="reciterSelect" class="text-xs sm:text-sm text-emerald-200/80 font-medium">কারি:</label>
+        <select
+          id="reciterSelect"
+          class="bg-emerald-950/95 text-emerald-50 border border-emerald-400/30 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-300/60"
+        ></select>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-5 space-y-5">
+    <!-- 5-Tab Navigation + Local Device Memory Audio Loader -->
+    <section class="glass rounded-2xl p-4 space-y-3.5">
+      <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2" role="tablist" aria-label="মূল মেনু">
+          <button id="tabAudio" type="button" role="tab" class="px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-amber-400 text-emerald-950 transition">
+            ১. ৩০ পারা ও সূরা অডিও
+          </button>
+          <button id="tabReader" type="button" role="tab" class="px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-950/80 text-emerald-100 border border-emerald-400/20 transition">
+            ২. কুরআন পাঠক (বাংলা)
+          </button>
+          <button id="tabQaida" type="button" role="tab" class="px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-950/80 text-emerald-100 border border-emerald-400/20 transition">
+            ৩. নূরানি কায়দা
+          </button>
+          <button id="tabNamaz" type="button" role="tab" class="px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-950/80 text-emerald-100 border border-emerald-400/20 transition">
+            ৪. নামাজ শিক্ষা
+          </button>
+          <button id="tabWudu" type="button" role="tab" class="px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-950/80 text-emerald-100 border border-emerald-400/20 transition">
+            ৫. ওজু গাইড
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <label
+            for="localAudioInput"
+            class="cursor-pointer px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-100 border border-emerald-400/40 transition"
+          >
+            📁 মেমোরি থেকে MP3 লোড
+          </label>
+          <input id="localAudioInput" type="file" accept="audio/*" multiple class="hidden" />
+          <button
+            id="toggleLocalPanelBtn"
+            type="button"
+            class="px-3 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-emerald-950/85 text-emerald-200 border border-emerald-400/20"
+          >
+            ফাইল (<span id="localFileCount">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Audio Sub-Controls -->
+      <div id="audioSubControls" class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 pt-3 border-t border-emerald-400/15">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="filterPara" type="button" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 text-emerald-950">৩০ পারা</button>
+          <button id="filterSurah" type="button" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-950/80 text-emerald-100 border border-emerald-400/20">১১৪ সূরা</button>
+          <button id="filterFav" type="button" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-950/80 text-emerald-100 border border-emerald-400/20">
+            সংরক্ষিত <span id="favCountBadge" class="ml-1 px-1.5 py-0.5 rounded-full bg-amber-400/20 text-amber-200 text-xs">0</span>
+          </button>
+          <label for="sleepTimerSelect" class="text-xs text-emerald-200/80 ml-1">স্লিপ টাইমার:</label>
+          <select id="sleepTimerSelect" class="bg-emerald-950/90 border border-emerald-400/25 text-emerald-100 rounded-xl px-2.5 py-1.5 text-xs sm:text-sm">
+            <option value="0">বন্ধ</option>
+            <option value="10">১০ মিনিট</option>
+            <option value="20">২০ মিনিট</option>
+            <option value="30">৩০ মিনিট</option>
+            <option value="60">৬০ মিনিট</option>
+          </select>
+          <span id="sleepTimerLabel" class="text-xs text-amber-300 font-medium"></span>
+        </div>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="পারা বা সূরার নাম/নম্বর খুঁজুন..."
+          class="w-full lg:max-w-xs bg-emerald-950/90 text-emerald-50 placeholder-emerald-300/45 border border-emerald-400/25 rounded-xl px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-amber-300/50"
+        />
+      </div>
+    </section>
+
+    <!-- Status / Notice Banner -->
+    <div id="statusBanner" class="hidden rounded-2xl px-4 py-3 text-sm border border-amber-400/40 bg-amber-950/60 text-amber-100 flex items-center justify-between gap-3">
+      <span id="statusBannerText"></span>
+      <button id="dismissBannerBtn" type="button" class="text-xs px-3 py-1 rounded-lg bg-amber-400/20 border border-amber-300/35">ঠিক আছে</button>
+    </div>
+
+    <!-- Local Memory Audio Files Panel -->
+    <section id="localFilesPanel" class="hidden glass rounded-2xl p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-base font-bold text-amber-300">মেমোরি থেকে লোড করা অডিও ফাইল</h2>
+        <button id="closeLocalPanelBtn" type="button" class="text-xs px-3 py-1 rounded-lg bg-emerald-950/85 border border-emerald-400/20">বন্ধ</button>
+      </div>
+      <div id="localFilesList" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-sm"></div>
+    </section>
+
+    <!-- TAB 1: 30 JUZ & 114 SURAH AUDIO PLAYER -->
+    <section id="panelAudio" class="space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 id="audioHeading" class="text-lg font-bold text-emerald-50">৩০ পারার তালিকা</h2>
+        <span id="audioCount" class="text-xs sm:text-sm text-amber-300/90"></span>
+      </div>
+      <div id="audioGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- TAB 2: LIVE QURAN TEXT READER (API + EVERYAYAH) -->
+    <section id="panelReader" class="hidden space-y-4">
+      <div class="glass rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2">
+          <select id="readerTypeSelect" class="bg-emerald-950/95 border border-emerald-400/30 text-emerald-100 rounded-xl px-3 py-2 text-sm">
+            <option value="surah">সূরা অনুযায়ী (১–১১৪)</option>
+            <option value="juz">পারা অনুযায়ী (১–৩০)</option>
+          </select>
+          <select id="readerNumSelect" class="bg-emerald-950/95 border border-emerald-400/30 text-emerald-100 rounded-xl px-3 py-2 text-sm"></select>
+          <button id="loadReaderBtn" type="button" class="px-4 py-2 rounded-xl bg-amber-400 text-emerald-950 font-semibold text-sm">আয়াত লোড করুন</button>
+        </div>
+        <div class="flex items-center gap-3 text-xs sm:text-sm text-emerald-200/85">
+          <label class="flex items-center gap-1.5 cursor-pointer"><input id="chkArabic" type="checkbox" checked class="accent-amber-400" /> আরবি</label>
+          <label class="flex items-center gap-1.5 cursor-pointer"><input id="chkBangla" type="checkbox" checked class="accent-amber-400" /> বাংলা অনুবাদ</label>
+        </div>
+      </div>
+      <div id="readerStatus" class="glass rounded-2xl p-5 text-sm text-emerald-200/80">আয়াত লোড হচ্ছে...</div>
+      <div id="readerHeader" class="hidden glass rounded-2xl p-5 flex items-center justify-between gap-3">
+        <div>
+          <h3 id="readerTitleBn" class="text-xl font-bold text-emerald-50"></h3>
+          <p id="readerMetaBn" class="text-xs sm:text-sm text-emerald-200/75"></p>
+        </div>
+        <div id="readerTitleAr" class="font-arabic text-3xl text-amber-300"></div>
+      </div>
+      <div id="versesList" class="space-y-3"></div>
+    </section>
+
+    <!-- TAB 3: INTERACTIVE NOORANI QAIDA / ARABIC ALPHABET BOARD -->
+    <section id="panelQaida" class="hidden space-y-4">
+      <div class="glass rounded-2xl p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-24 h-24 rounded-2xl bg-emerald-500/15 border-2 border-amber-300/55 flex flex-col items-center justify-center shrink-0">
+            <span id="qaidaBigAr" class="font-arabic text-5xl text-amber-300 leading-none">ا</span>
+            <span id="qaidaBigBn" class="text-xs font-bold text-emerald-100 mt-1">আলিফ</span>
+          </div>
+          <div class="space-y-1">
+            <h2 class="text-lg sm:text-xl font-bold text-emerald-50">নূরানি কায়দা হরফ বোর্ড (আলিফ – ইয়া)</h2>
+            <p id="qaidaPronounce" class="text-sm text-emerald-200/90">উচ্চারণ: হালকা ও খালি মুখ দিয়ে “আ” ধ্বনি।</p>
+            <p id="qaidaFormNote" class="text-xs text-amber-300/85">হরফ নম্বর: ১ / ২৮</p>
+          </div>
+        </div>
+        <button id="qaidaSpeakBtn" type="button" class="px-4 py-2.5 rounded-xl bg-amber-400 text-emerald-950 font-semibold text-sm self-start lg:self-center">
+          🔊 উচ্চারণ শুনুন
+        </button>
+      </div>
+      <div id="qaidaGrid" class="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-7 gap-2.5"></div>
+    </section>
+
+    <!-- TAB 4: NAMAZ SHIKSHA -->
+    <section id="panelNamaz" class="hidden space-y-4">
+      <div class="glass rounded-2xl p-5 space-y-2">
+        <h2 class="text-xl font-bold text-emerald-50">নামাজ শিক্ষা — কিয়াম, রুকু, সেজদা ও তাশাহুদ</h2>
+        <p class="text-sm text-emerald-200/80">পাঁচ ওয়াক্ত নামাজের রাকাত তালিকা এবং প্রতিটি অবস্থানের ধাপে ধাপে নিয়ম।</p>
+      </div>
+      <div class="glass rounded-2xl p-5 space-y-3 overflow-x-auto">
+        <h3 class="text-lg font-bold text-amber-300">পাঁচ ওয়াক্ত নামাজের রাকাত তালিকা</h3>
+        <table class="w-full text-left text-sm border-collapse">
+          <thead>
+            <tr class="border-b border-emerald-400/20 text-emerald-300">
+              <th class="py-2 px-3">ওয়াক্ত</th>
+              <th class="py-2 px-3">বিস্তারিত রাকাত</th>
+              <th class="py-2 px-3">মোট</th>
+              <th class="py-2 px-3">সময়</th>
+            </tr>
+          </thead>
+          <tbody id="namazTableBody" class="divide-y divide-emerald-400/10"></tbody>
+        </table>
+      </div>
+      <div id="namazPosturesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+    </section>
+
+    <!-- TAB 5: WUDU (OZU) GUIDE -->
+    <section id="panelWudu" class="hidden space-y-4">
+      <div class="glass rounded-2xl p-5 space-y-2">
+        <h2 class="text-xl font-bold text-emerald-50">সম্পূর্ণ ওজু (Ozu) গাইড</h2>
+        <p class="text-sm text-emerald-200/80">ফরজ ও সুন্নাত ধাপ, দোয়া এবং ওজু শুদ্ধ রাখার জরুরি টিপস।</p>
+      </div>
+      <div id="wuduCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      <div class="glass rounded-2xl p-5 space-y-2.5">
+        <h3 class="text-base font-bold text-amber-300">ওজু শেষে দোয়া ও টিপস</h3>
+        <p class="font-arabic text-2xl text-right text-emerald-50 leading-loose">
+          أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ
+        </p>
+        <p class="text-sm text-emerald-100/90">
+          আশহাদু আল লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারীকা লাহু ওয়া আশহাদু আন্না মুহাম্মাদান আবদুহু ওয়া রাসূলুহু।
+        </p>
+        <ul class="list-disc list-inside text-xs sm:text-sm text-emerald-200/80 space-y-1 pt-1">
+          <li>অপচয় না করে পরিমিত পানি ব্যবহার করুন।</li>
+          <li>আঙুল ও নখের গোড়া পর্যন্ত পানি পৌঁছানো নিশ্চিত করুন।</li>
+          <li>ধারাবাহিকতা ও অঙ্গ শুকিয়ে যাওয়ার আগেই পরবর্তী অঙ্গ ধোয়ার চেষ্টা করুন।</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Bottom Audio Player -->
+  <aside class="fixed bottom-0 inset-x-0 z-40 glass border-t border-amber-300/25 shadow-2xl shadow-black/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 space-y-2">
+      <div class="flex items-center gap-3 text-xs text-emerald-200/80">
+        <span id="curTime" class="w-11 tabular-nums">00:00</span>
+        <input id="progressBar" type="range" min="0" max="1000" value="0" class="flex-1 accent-amber-400 cursor-pointer h-1.5" />
+        <span id="durTime" class="w-11 text-right tabular-nums">00:00</span>
+      </div>
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2.5">
+        <div class="min-w-0">
+          <p id="npTitle" class="text-sm sm:text-base font-bold text-emerald-50 truncate">১. আল-ফাতিহা</p>
+          <p id="npMeta" class="text-xs text-emerald-200/70 truncate">মিশারি রশিদ আল-আফাসি • প্রস্তুত</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="prevBtn" type="button" class="p-2 rounded-xl bg-emerald-950/85 border border-emerald-400/20 text-emerald-100">⏮</button>
+          <button id="playBtn" type="button" class="px-5 py-2 rounded-xl bg-amber-400 text-emerald-950 font-bold text-sm">চালু করুন</button>
+          <button id="nextBtn" type="button" class="p-2 rounded-xl bg-emerald-950/85 border border-emerald-400/20 text-emerald-100">⏭</button>
+          <button id="repeatBtn" type="button" class="px-3 py-2 rounded-xl bg-emerald-950/85 border border-emerald-400/20 text-xs text-emerald-200">রিপিট: বন্ধ</button>
+          <select id="speedSelect" class="bg-emerald-950/95 border border-emerald-400/25 text-emerald-100 rounded-xl px-2 py-2 text-xs">
+            <option value="0.75">0.75x</option>
+            <option value="1" selected>1.0x</option>
+            <option value="1.25">1.25x</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <audio id="audioPlayer" preload="metadata" crossorigin="anonymous"></audio>
+
+  <script>
+    const RECITERS = [
+      { id: 'alafasy', nameBn: 'মিশারি রশিদ আল-আফাসি', server: 'https://server8.mp3quran.net/afs/', cdn: 'ar.alafasy', ayahFolder: 'Alafasy_128kbps' },
+      { id: 'sudais', nameBn: 'আবদুর রহমান আস-সুদাইস', server: 'https://server11.mp3quran.net/sds/', cdn: 'ar.abdurrahmaansudais', ayahFolder: 'Abdurrahmaan_As-Sudais_192kbps' },
+      { id: 'muaiqly', nameBn: 'মাহের আল-মুয়াইক্লি', server: 'https://server12.mp3quran.net/maher/', cdn: 'ar.mahermuaiqly', ayahFolder: 'Maher_AlMuaiqly_128kbps' },
+      { id: 'ghamdi', nameBn: 'সাআদ আল-গামদি', server: 'https://server7.mp3quran.net/s_gmd/', cdn: 'ar.saadalghamidi', ayahFolder: 'Ghamadi_40kbps' }
+    ];
+
+    const SURAHS = [
+      ['الفاتحة','আল-ফাতিহা',7],['البقرة','আল-বাকারা',286],['آل عمران','আলি ইমরান',200],['النساء','আন-নিসা',176],['المائدة','আল-মায়িদাহ',120],['الأنعام','আল-আনআম',165],['الأعراف','আল-আরাফ',206],['الأنفال','আল-আনফাল',75],['التوبة','আত-তাওবাহ',129],['يونس','ইউনুস',109],['هود','হুদ',123],['يوسف','ইউসুফ',111],['الرعد','আর-রাআদ',43],['إبراهيم','ইব্রাহিম',52],['الحجر','আল-হিজর',99],['النحل','আন-নাহল',128],['الإسراء','আল-ইসরা',111],['الكهف','আল-কাহফ',110],['مريم','মারইয়াম',98],['طه','ত্বা-হা',135],['الأنبياء','আল-আম্বিয়া',112],['الحج','আল-হাজ্জ',78],['المؤمنون','আল-মুমিনুন',118],['النور','আন-নূর',64],['الفرقان','আল-ফুরকান',77],['الشعراء','আশ-শুআরা',227],['النمل','আন-নামল',93],['القصص','আল-কাসাস',88],['العنكبوت','আল-আনকাবুত',69],['الروم','আর-রূম',60],['لقمان','লুকমান',34],['السجدة','আস-সাজদাহ',30],['الأحزاب','আল-আহযাব',73],['سبأ','সাবা',54],['فاطر','ফাতির',45],['يس','ইয়াসিন',83],['الصافات','আস-সাফফাত',182],['ص','সোয়াদ',88],['الزمر','আয-যুমার',75],['غافر','গাফির',85],['فصلت','ফুসসিলাত',54],['الشورى','আশ-শূরা',53],['الزخرف','আয-যুখরুফ',89],['الدخان','আদ-দুখান',59],['الجاثية','আল-জাসিয়াহ',37],['الأحقاف','আল-আহকাফ',35],['محمد','মুহাম্মদ',38],['الفتح','আল-ফাতহ',29],['الحجرات','আল-হুজুরাত',18],['ق','ক্বাফ',45],['الذاريات','আয-যারিয়াত',60],['الطور','আত-তূর',49],['النجم','আন-নাজম',62],['القمر','আল-ক্বামার',55],['الرحمن','আর-রহমান',78],['الواقعة','আল-ওয়াকিয়াহ',96],['الحديد','আল-হাদীদ',29],['المجادلة','আল-মুজাদালাহ',22],['الحشر','আল-হাশর',24],['الممتحنة','আল-মুমতাহিনাহ',13],['الصف','আস-সাফ',14],['الجمعة','আল-জুমুআহ',11],['المنافقون','আল-মুনাফিকুন',11],['التغابن','আত-তাগাবুন',18],['الطلاق','আত-তালাক',12],['التحريم','আত-তাহরীম',12],['الملক','আল-মুলক',30],['القلم','আল-ক্বালাম',52],['الحاقة','আল-হাক্কাহ',52],['المعارج','আল-মাআরিজ',44],['نوح','নূহ',28],['الجن','আল-জিন',72],['المزمل','আল-মুযযাম্মিল',20],['المدثر','আল-মুদ্দাসসির',56],['القيامة','আল-ক্বিয়ামাহ',40],['الإنسان','আল-ইনসান',31],['المرسلات','আল-মুরসালাত',50],['النبأ','আন-নাবা',40],['النازعات','আন-নাযিয়াত',46],['عبس','আবাসা',42],['التكوير','আত-তাকভীর',29],['الانفطار','আল-ইনফিতার',19],['المطففين','আল-মুতাফফিফিন',36],['الانشقاق','আল-ইনশিকাক',25],['البروج','আল-বুরুজ',22],['الطارق','আত-তারিক',17],['الأعلى','আল-আলা',19],['الغاشية','আল-গাশিয়াহ',26],['الفجر','আল-ফাজর',30],['البلد','আল-বালাদ',20],['الشمس','আশ-শামস',15],['الليل','আল-লাইল',21],['الضحى','আদ-দুহা',11],['الشرح','আশ-শারহ',8],['التين','আত-তীন',8],['العلق','আল-আলাক',19],['القدر','আল-ক্বদর',5],['البينة','আল-বাইয়িনাহ',8],['الزلزلة','আয-যালযালাহ',8],['العاديات','আল-আদিয়াত',11],['القارعة','আল-ক্বারিয়াহ',11],['التكاثر','আত-তাকাসুর',8],['العصر','আল-আসর',3],['الهمزة','আল-হুমাযাহ',9],['الفيل','আল-ফীল',5],['قريش','কুরাইশ',4],['الماعون','আল-মাউন',7],['الكوثر','আল-কাওসার',3],['الكافرون','আল-কাফিরুন',6],['النصر','আন-নাসর',3],['المسد','আল-মাসাদ',5],['الإخلاص','আল-ইখলাস',4],['الفلق','আল-ফালাক',5],['الناس','আন-নাস',6]
+    ];
+
+    const JUZ_LIST = Array.from({ length: 30 }, (_, i) => ({ num: i + 1, ar: `الجزء ${i + 1}`, bn: `${i + 1} নং পারা` }));
+
+    const QAIDA_LETTERS = [
+      ['ا','আলিফ','হালকা ও খালি “আ” ধ্বনি'],['ب','বা','ঠোঁট মিলিয়ে “বা”'],['ت','তা','জিহ্বার আগা উপরের দাঁতের গোড়ায়'],['ث','ছা','জিহ্বার আগা সামান্য বের করে'],['ج','জিম','জিহ্বার মাঝখান তালুর সাথে'],['ح','হা','গলার মাঝখান থেকে চাপ দিয়ে'],['خ','খ','গলার শুরু থেকে খসখসে “খ”'],['د','দাল','জিহ্বার আগা সামনের দাঁতের গোড়ায়'],['ذ','যাল','নরম “য” (জিহ্বার আগা সামান্য বের করে)'],['ر','রা','জিহ্বার আগা সামান্য বাঁকিয়ে'],['ز','যা','শিস দিয়ে “যা”'],['س','সিন','হালকা শিস দিয়ে “সা”'],['ش','শিন','জিহ্বার মাঝখান ছড়িয়ে “শা”'],['ص','সোয়াদ','পুর করে “সোয়াদ”'],['ض','দোয়াদ','জিহ্বার কিনারা উপরের মাড়ির দাঁতে'],['ط','ত্বা','পুর করে “ত্বা”'],['ظ','যোয়া','পুর করে নরম “যোয়া”'],['ع','আইন','গলার মাঝখান থেকে গভীরভাবে'],['غ','গাইন','গলার শুরু থেকে গড়গড়ে “গ”'],['ف','ফা','উপরের দাঁত নিচের ঠোঁটের ভেতরে'],['ق','ক্বাফ','জিহ্বার গোড়া তালুর নরম অংশে'],['ك','কাফ','জিহ্বার গোড়া সামান্য নিচে'],['ل','লাম','জিহ্বার কিনারা তালুর সাথে'],['م','মিম','ঠোঁট মিলিয়ে নাকের গুন্নাসহ'],['ن','নুন','জিহ্বার আগা তালুতে'],['و','ওয়াও','ঠোঁট গোল করে “ওয়াও”'],['ه','হা','গলার শেষ থেকে হালকা “হা”'],['ي','ইয়া','জিহ্বার মাঝখান থেকে “ইয়া”']
+    ];
+
+    const NAMAZ_RAKAH = [
+      ['ফজর','২ সুন্নাত, ২ ফরজ','৪ রাকাত','সুবহে সাদিক – সূর্যোদয়'],
+      ['জোহর','৪ সুন্নাত, ৪ ফরজ, ২ সুন্নাত, ২ নফল','১২ রাকাত','দুপুর – আসরের আগ পর্যন্ত'],
+      ['আসর','৪ ফরজ','৪ রাকাত','আসর – সূর্যাস্ত'],
+      ['মাগরিব','৩ ফরজ, ২ সুন্নাত','৫ রাকাত','সূর্যাস্ত – সন্ধ্যার লালিমা'],
+      ['ইশা','৪ ফরজ, ২ সুন্নাত, ৩ বিতর, ২ নফল','১১ রাকাত','রাত – সুবহে সাদিক']
+    ];
+
+    const NAMAZ_POSTURES = [
+      ['১. কিয়াম (দাঁড়ানো)', 'কিবলামুখী হয়ে তাকবিরে তাহরিমা বলে হাত বাঁধা। সানা, সূরা ফাতিহা ও অন্য সূরা পাঠ করা।'],
+      ['২. রুকু (ঝুঁকা)', 'পিঠ সোজা করে ঝুঁকে দুই হাত হাঁটুর ওপর রাখা। “সুবহানা রাব্বিয়াল আজিম” ৩ বার পড়া।'],
+      ['৩. সেজদা (সিজদা)', 'কপাল, নাক, দুই হাত, হাঁটু ও পায়ের আঙুল মাটিতে রেখে “সুবহানা রাব্বিয়াল আলা” ৩ বার পড়া।'],
+      ['৪. তাশাহুদ ও সালাম', 'বসে আত্তাহিয়্যাতু, দরুদ ও দোয়া পড়ে ডানে ও বামে সালাম ফিরিয়ে নামাজ শেষ করা।']
+    ];
+
+    const WUDU_STEPS = [
+      ['১. নিয়ত ও বিসমিল্লাহ (সুন্নাত)', 'মনে মনে ওজুর নিয়ত করে “বিসমিল্লাহির রাহমানির রাহিম” বলা।'],
+      ['২. দুই হাত ধোয়া (সুন্নাত)', 'কব্জি পর্যন্ত উভয় হাত ৩ বার ধোয়া ও আঙুল খিলাল করা।'],
+      ['৩. কুলি ও নাকে পানি (সুন্নাত)', '৩ বার কুলি করা (রোজা না থাকলে গড়গড়া) ও ৩ বার নাকে পানি দেওয়া।'],
+      ['৪. মুখমণ্ডল ধোয়া (ফরজ)', 'কপালের চুলের গোড়া থেকে থুতনির নিচ ও এক কানের লতি থেকে অন্য কানের লতি পর্যন্ত ৩ বার ধোয়া।'],
+      ['৫. দুই হাত কনুইসহ ধোয়া (ফরজ)', 'ডান হাত আগে, তারপর বাম হাত কনুইসহ ৩ বার ধোয়া।'],
+      ['৬. মাথা মাসেহ (ফরজ)', 'ভিজা হাত দিয়ে মাথার সামনের দিক থেকে পেছনে ও পেছন থেকে সামনে একবার মাসেহ করা।'],
+      ['৭. দুই পা টাখনুসহ ধোয়া (ফরজ)', 'ডান পা আগে, তারপর বাম পা টাখনুসহ ৩ বার ধোয়া ও আঙুল খিলাল করা।']
+    ];
+
+    const KEY = 'quran_board_complete_v1';
+    const state = Object.assign({
+      tab: 'audio',
+      filter: 'para',
+      reciterId: RECITERS[0].id,
+      type: 'para',
+      num: 1,
+      repeat: false,
+      speed: 1,
+      search: '',
+      favorites: ['para:1', 'surah:1'],
+      readerType: 'surah',
+      readerNum: 1,
+      showAr: true,
+      showBn: true,
+      customLogoDataUrl: ''
+    }, JSON.parse(localStorage.getItem(KEY) || '{}'));
+
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch {} }
+
+    const audioPlayer = document.getElementById('audioPlayer');
+    let localFiles = [];
+    let activeLocalId = null;
+    let sleepInterval = null;
+    let sleepRemainingSec = 0;
+
+    const pad3 = (n) => String(n).padStart(3, '0');
+    const getReciter = () => RECITERS.find((r) => r.id === state.reciterId) || RECITERS[0];
+    const fmtTime = (s) => (!Number.isFinite(s) || s < 0 ? '00:00' : `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(Math.floor(s % 60)).padStart(2, '0')}`);
+
+    function showBanner(msg) {
+      document.getElementById('statusBannerText').textContent = msg;
+      document.getElementById('statusBanner').classList.remove('hidden');
+    }
+
+    function updateNetBadge() {
+      const b = document.getElementById('netStatusBadge');
+      b.textContent = navigator.onLine ? 'অনলাইন' : 'অফলাইন';
+    }
+
+    // Portrait Logo Frame with Fallback
+    function applyHeaderPortrait() {
+      const img = document.getElementById('headerPortraitImg');
+      const fallback = document.getElementById('headerPortraitFallback');
+      const src = state.customLogoDataUrl || '78265.png';
+      img.onload = () => {
+        img.classList.remove('hidden');
+        fallback.classList.add('hidden');
+      };
+      img.onerror = () => {
+        img.classList.add('hidden');
+        fallback.classList.remove('hidden');
+      };
+      img.src = src;
+    }
+
+    document.getElementById('logoUploadInput').onchange = (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.customLogoDataUrl = String(reader.result || '');
+        save();
+        applyHeaderPortrait();
+      };
+      reader.readAsDataURL(file);
+    };
+
+    document.getElementById('resetLogoBtn').onclick = () => {
+      state.customLogoDataUrl = '';
+      save();
+      applyHeaderPortrait();
+    };
+
+    function renderReciterSelect() {
+      const sel = document.getElementById('reciterSelect');
+      sel.innerHTML = RECITERS.map((r) => `<option value="${r.id}" ${r.id === state.reciterId ? 'selected' : ''}>${r.nameBn}</option>`).join('');
+      sel.onchange = () => {
+        state.reciterId = sel.value;
+        save();
+        if (!activeLocalId) loadAudio(state.type, state.num, !audioPlayer.paused);
+      };
+    }
+
+    function setTab(tab) {
+      state.tab = tab;
+      save();
+      const map = { audio: 'tabAudio', reader: 'tabReader', qaida: 'tabQaida', namaz: 'tabNamaz', wudu: 'tabWudu' };
+      const panels = { audio: 'panelAudio', reader: 'panelReader', qaida: 'panelQaida', namaz: 'panelNamaz', wudu: 'panelWudu' };
+      Object.entries(map).forEach(([k, id]) => {
+        const el = document.getElementById(id);
+        el.className = k === tab
+          ? 'px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-amber-400 text-emerald-950 transition'
+          : 'px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-emerald-950/80 text-emerald-100 border border-emerald-400/20 transition';
+        document.getElementById(panels[k]).classList.toggle('hidden', k !== tab);
+      });
+      document.getElementById('audioSubControls').classList.toggle('hidden', tab !== 'audio');
+      if (tab === 'reader' && !document.getElementById('versesList').children.length) {
+        loadReaderVerses();
+      }
+    }
+
+    function getDownloadUrl(type, num, r) {
+      return type === 'surah'
+        ? `${r.server}${pad3(num)}.mp3`
+        : `https://download.quranicaudio.com/quran/juz/${String(num).padStart(2, '0')}.mp3`;
+    }
+
+    function renderAudioGrid() {
+      document.getElementById('favCountBadge').textContent = String(state.favorites.length);
+      ['para', 'surah', 'fav'].forEach((f) => {
+        const id = f === 'para' ? 'filterPara' : f === 'surah' ? 'filterSurah' : 'filterFav';
+        const el = document.getElementById(id);
+        el.className = state.filter === f
+          ? 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-500 text-emerald-950'
+          : 'px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-emerald-950/80 text-emerald-100 border border-emerald-400/20';
+      });
+
+      const r = getReciter();
+      const q = state.search.trim().toLowerCase();
+      const paras = JUZ_LIST.map((j) => ({ key: `para:${j.num}`, type: 'para', num: j.num, title: j.bn, ar: j.ar, meta: '৩০ পারা' }));
+      const surahs = SURAHS.map(([ar, bn, v], i) => ({ key: `surah:${i + 1}`, type: 'surah', num: i + 1, title: `${i + 1}. ${bn}`, ar, meta: `${v} আয়াত` }));
+
+      let list = state.filter === 'para' ? paras : state.filter === 'surah' ? surahs : [...paras, ...surahs].filter((x) => state.favorites.includes(x.key));
+      document.getElementById('audioHeading').textContent = state.filter === 'para' ? '৩০ পারার তালিকা' : state.filter === 'surah' ? '১১৪ সূরার তালিকা' : 'সংরক্ষিত বুকমার্ক';
+      if (q) list = list.filter((x) => x.title.toLowerCase().includes(q) || x.ar.includes(q) || String(x.num) === q);
+      document.getElementById('audioCount').textContent = `${list.length}টি`;
+
+      document.getElementById('audioGrid').innerHTML = list.map((item) => {
+        const fav = state.favorites.includes(item.key);
+        const dl = getDownloadUrl(item.type, item.num, r);
+        return `
+          <div class="glass glass-hover rounded-2xl p-4 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <button type="button" data-play="${item.type}:${item.num}" class="flex items-center gap-3 text-left min-w-0 flex-1">
+                <span class="w-9 h-9 rounded-xl bg-emerald-500/15 border border-amber-300/35 flex items-center justify-center text-amber-300 font-bold text-sm shrink-0">${item.num}</span>
+                <span class="min-w-0">
+                  <span class="block font-bold text-sm text-emerald-50 truncate">${item.title}</span>
+                  <span class="block text-xs text-emerald-200/70">${item.meta}</span>
+                </span>
+              </button>
+              <span class="font-arabic text-lg text-amber-300 shrink-0">${item.ar}</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 pt-2 border-t border-emerald-400/10 text-xs">
+              <a href="${dl}" download target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-200 border border-emerald-400/30">⬇ MP3</a>
+              <button type="button" data-fav="${item.key}" class="px-3 py-1.5 rounded-lg border ${fav ? 'bg-amber-400/20 border-amber-300/55 text-amber-200' : 'bg-emerald-950/60 border-emerald-400/15 text-emerald-200/70'}">
+                ${fav ? '♥ সংরক্ষিত' : '♡ সংরক্ষণ'}
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.querySelectorAll('[data-play]').forEach((btn) => {
+        btn.onclick = () => {
+          const [t, n] = btn.dataset.play.split(':');
+          loadAudio(t, Number(n), true);
+        };
+      });
+      document.querySelectorAll('[data-fav]').forEach((btn) => {
+        btn.onclick = () => {
+          const k = btn.dataset.fav;
+          const idx = state.favorites.indexOf(k);
+          if (idx >= 0) state.favorites.splice(idx, 1);
+          else state.favorites.push(k);
+          save();
+          renderAudioGrid();
+        };
+      });
+    }
+
+    function loadAudio(type, num, autoPlay = false) {
+      activeLocalId = null;
+      state.type = type;
+      state.num = num;
+      save();
+      const r = getReciter();
+      const urls = type === 'surah'
+        ? [`${r.server}${pad3(num)}.mp3`, `https://cdn.islamic.network/quran/audio-surah/128/${r.cdn}/${num}.mp3`]
+        : [`https://download.quranicaudio.com/quran/juz/${String(num).padStart(2, '0')}.mp3`, `https://cdn.islamic.network/quran/audio-juz/128/${r.cdn}/${num}.mp3`];
+
+      document.getElementById('npTitle').textContent = type === 'surah' ? `${num}. ${SURAHS[num - 1][1]}` : `${num} নং পারা`;
+      document.getElementById('npMeta').textContent = `${r.nameBn} • লোড হচ্ছে...`;
+
+      let i = 0;
+      const tryUrl = () => {
+        if (i >= urls.length) {
+          showBanner('অডিও স্ট্রিম লোড করা যায়নি। মেমোরি থেকে MP3 লোড করে শুনুন।');
+          return;
+        }
+        audioPlayer.src = urls[i++];
+        audioPlayer.playbackRate = Number(state.speed) || 1;
+        audioPlayer.load();
+        if (autoPlay) {
+          audioPlayer.play().then(() => {
+            document.getElementById('playBtn').textContent = 'বিরতি';
+            document.getElementById('npMeta').textContent = `${r.nameBn} • চালু আছে`;
+          }).catch(tryUrl);
+        }
+      };
+      audioPlayer.onerror = tryUrl;
+      tryUrl();
+    }
+
+    function setupSleepTimer(minutes) {
+      if (sleepInterval) { clearInterval(sleepInterval); sleepInterval = null; }
+      sleepRemainingSec = minutes * 60;
+      const lbl = document.getElementById('sleepTimerLabel');
+      if (!sleepRemainingSec) { lbl.textContent = ''; return; }
+      lbl.textContent = `(${fmtTime(sleepRemainingSec)})`;
+      sleepInterval = setInterval(() => {
+        sleepRemainingSec -= 1;
+        if (sleepRemainingSec <= 0) {
+          clearInterval(sleepInterval);
+          sleepInterval = null;
+          audioPlayer.pause();
+          document.getElementById('playBtn').textContent = 'চালু করুন';
+          document.getElementById('sleepTimerSelect').value = '0';
+          lbl.textContent = 'টাইমার শেষ';
+        } else {
+          lbl.textContent = `(${fmtTime(sleepRemainingSec)})`;
+        }
+      }, 1000);
+    }
+
+    function populateReaderSelect() {
+      const sel = document.getElementById('readerNumSelect');
+      const isSurah = state.readerType === 'surah';
+      const total = isSurah ? 114 : 30;
+      sel.innerHTML = Array.from({ length: total }, (_, i) => {
+        const n = i + 1;
+        const label = isSurah ? `${n}. ${SURAHS[i][1]}` : `${n} নং পারা`;
+        return `<option value="${n}" ${n === state.readerNum ? 'selected' : ''}>${label}</option>`;
+      }).join('');
+    }
+
+    async function loadReaderVerses() {
+      const type = state.readerType;
+      const num = Number(document.getElementById('readerNumSelect').value) || 1;
+      state.readerNum = num;
+      save();
+      const status = document.getElementById('readerStatus');
+      const list = document.getElementById('versesList');
+      status.classList.remove('hidden');
+      status.textContent = 'আয়াত ও বাংলা অনুবাদ লোড হচ্ছে...';
+      list.innerHTML = '';
+
+      try {
+        const ep = type === 'surah' ? `surah/${num}` : `juz/${num}`;
+        const [arRes, bnRes] = await Promise.all([
+          fetch(`https://api.alquran.cloud/v1/${ep}/quran-uthmani`),
+          fetch(`https://api.alquran.cloud/v1/${ep}/bn.bengali`)
+        ]);
+        const arData = (await arRes.json()).data.ayahs || [];
+        const bnData = (await bnRes.json()).data.ayahs || [];
+        status.classList.add('hidden');
+        document.getElementById('readerHeader').classList.remove('hidden');
+        document.getElementById('readerTitleBn').textContent = type === 'surah' ? `${num}. সূরা ${SURAHS[num - 1][1]}` : `${num} নং পারা`;
+        document.getElementById('readerMetaBn').textContent = `${arData.length} আয়াত • আয়াতে চাপ দিয়ে শুনুন`;
+        document.getElementById('readerTitleAr').textContent = type === 'surah' ? SURAHS[num - 1][0] : `الجزء ${num}`;
+
+        const r = getReciter();
+        list.innerHTML = arData.map((a, idx) => {
+          const sNum = a.surah?.number || num;
+          const aNum = a.numberInSurah;
+          const url = `https://everyayah.com/data/${r.ayahFolder}/${pad3(sNum)}${pad3(aNum)}.mp3`;
+          return `
+            <article data-ayah="${url}" data-lbl="সূরা ${sNum}:${aNum}" class="glass glass-hover rounded-2xl p-4 space-y-2.5 cursor-pointer">
+              <div class="flex justify-between text-xs text-amber-300/90">
+                <span>সূরা ${sNum} • আয়াত ${aNum}</span>
+                <span>🔊 শুনুন</span>
+              </div>
+              ${state.showAr ? `<p class="font-arabic text-2xl sm:text-3xl text-right text-emerald-50 leading-loose">${a.text}</p>` : ''}
+              ${state.showBn ? `<p class="text-sm sm:text-base text-emerald-100/90">${bnData[idx]?.text || ''}</p>` : ''}
+            </article>
+          `;
+        }).join('');
+
+        list.querySelectorAll('[data-ayah]').forEach((el) => {
+          el.onclick = () => {
+            activeLocalId = null;
+            audioPlayer.src = el.dataset.ayah;
+            audioPlayer.play().then(() => { document.getElementById('playBtn').textContent = 'বিরতি'; });
+            document.getElementById('npTitle').textContent = el.dataset.lbl;
+            document.getElementById('npMeta').textContent = `${r.nameBn} • আয়াত তেলাওয়াত`;
+          };
+        });
+      } catch {
+        status.textContent = 'অনলাইন থেকে আয়াত লোড করা যায়নি।';
+      }
+    }
+
+    function renderQaida() {
+      const grid = document.getElementById('qaidaGrid');
+      const selectLetter = (idx) => {
+        const [ar, bn, note] = QAIDA_LETTERS[idx];
+        document.getElementById('qaidaBigAr').textContent = ar;
+        document.getElementById('qaidaBigBn').textContent = bn;
+        document.getElementById('qaidaPronounce').textContent = `উচ্চারণ: ${note}`;
+        document.getElementById('qaidaFormNote').textContent = `হরফ নম্বর: ${idx + 1} / ${QAIDA_LETTERS.length}`;
+      };
+      grid.innerHTML = QAIDA_LETTERS.map(([ar, bn], i) => `
+        <button type="button" data-q="${i}" class="glass glass-hover rounded-2xl p-3 flex flex-col items-center justify-center gap-1 transition">
+          <span class="font-arabic text-3xl text-amber-300 leading-none">${ar}</span>
+          <span class="text-xs font-semibold text-emerald-100">${bn}</span>
+        </button>
+      `).join('');
+      grid.querySelectorAll('[data-q]').forEach((b) => { b.onclick = () => selectLetter(Number(b.dataset.q)); });
+      selectLetter(0);
+
+      document.getElementById('qaidaSpeakBtn').onclick = () => {
+        const text = `${document.getElementById('qaidaBigBn').textContent} — ${document.getElementById('qaidaBigAr').textContent}`;
+        if ('speechSynthesis' in window) {
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'ar-SA';
+          window.speechSynthesis.cancel();
+          window.speechSynthesis.speak(u);
+        } else {
+          showBanner('এই ব্রাউজারে ভয়েস উচ্চারণ সমর্থিত নয়।');
+        }
+      };
+    }
+
+    function renderNamazAndWudu() {
+      document.getElementById('namazTableBody').innerHTML = NAMAZ_RAKAH.map(([w, b, t, tm]) => `
+        <tr><td class="py-2 px-3 font-bold text-amber-300">${w}</td><td class="py-2 px-3">${b}</td><td class="py-2 px-3">${t}</td><td class="py-2 px-3 text-emerald-200/75">${tm}</td></tr>
+      `).join('');
+      document.getElementById('namazPosturesGrid').innerHTML = NAMAZ_POSTURES.map(([t, d]) => `
+        <div class="glass rounded-2xl p-4 space-y-1.5"><h4 class="font-bold text-amber-300">${t}</h4><p class="text-sm text-emerald-100/85">${d}</p></div>
+      `).join('');
+      document.getElementById('wuduCardsGrid').innerHTML = WUDU_STEPS.map(([t, d]) => `
+        <div class="glass rounded-2xl p-4 space-y-1.5"><h4 class="font-bold text-emerald-200">${t}</h4><p class="text-sm text-emerald-100/85">${d}</p></div>
+      `).join('');
+    }
+
+    function renderLocalFiles() {
+      document.getElementById('localFileCount').textContent = String(localFiles.length);
+      document.getElementById('localFilesList').innerHTML = localFiles.length
+        ? localFiles.map((f) => `<button type="button" data-lf="${f.id}" class="p-3 rounded-xl bg-emerald-950/85 border border-emerald-400/20 text-left truncate">${f.name}</button>`).join('')
+        : '<p class="text-emerald-200/70">কোনো ফাইল লোড করা হয়নি।</p>';
+      document.querySelectorAll('[data-lf]').forEach((b) => {
+        b.onclick = () => {
+          const f = localFiles.find((x) => x.id === b.dataset.lf);
+          if (!f) return;
+          activeLocalId = f.id;
+          audioPlayer.src = f.url;
+          audioPlayer.play().then(() => { document.getElementById('playBtn').textContent = 'বিরতি'; });
+          document.getElementById('npTitle').textContent = f.name;
+          document.getElementById('npMeta').textContent = 'মেমোরি ফাইল • চালু আছে';
+        };
+      });
+    }
+
+    // Event bindings
+    window.addEventListener('online', updateNetBadge);
+    window.addEventListener('offline', updateNetBadge);
+    document.getElementById('tabAudio').onclick = () => setTab('audio');
+    document.getElementById('tabReader').onclick = () => setTab('reader');
+    document.getElementById('tabQaida').onclick = () => setTab('qaida');
+    document.getElementById('tabNamaz').onclick = () => setTab('namaz');
+    document.getElementById('tabWudu').onclick = () => setTab('wudu');
+    document.getElementById('filterPara').onclick = () => { state.filter = 'para'; save(); renderAudioGrid(); };
+    document.getElementById('filterSurah').onclick = () => { state.filter = 'surah'; save(); renderAudioGrid(); };
+    document.getElementById('filterFav').onclick = () => { state.filter = 'fav'; save(); renderAudioGrid(); };
+    document.getElementById('searchInput').oninput = (e) => { state.search = e.target.value; renderAudioGrid(); };
+    document.getElementById('sleepTimerSelect').onchange = (e) => setupSleepTimer(Number(e.target.value) || 0);
+    document.getElementById('dismissBannerBtn').onclick = () => document.getElementById('statusBanner').classList.add('hidden');
+    document.getElementById('localAudioInput').onchange = (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      const added = files.map((file, idx) => ({ id: `${Date.now()}_${idx}`, name: file.name, url: URL.createObjectURL(file) }));
+      localFiles = [...added, ...localFiles];
+      document.getElementById('localFilesPanel').classList.remove('hidden');
+      renderLocalFiles();
+      activeLocalId = added[0].id;
+      audioPlayer.src = added[0].url;
+      audioPlayer.play().then(() => { document.getElementById('playBtn').textContent = 'বিরতি'; });
+      document.getElementById('npTitle').textContent = added[0].name;
+      document.getElementById('npMeta').textContent = 'মেমোরি ফাইল • চালু আছে';
+    };
+    document.getElementById('toggleLocalPanelBtn').onclick = () => document.getElementById('localFilesPanel').classList.toggle('hidden');
+    document.getElementById('closeLocalPanelBtn').onclick = () => document.getElementById('localFilesPanel').classList.add('hidden');
+    document.getElementById('readerTypeSelect').onchange = (e) => { state.readerType = e.target.value; state.readerNum = 1; save(); populateReaderSelect(); loadReaderVerses(); };
+    document.getElementById('loadReaderBtn').onclick = loadReaderVerses;
+    document.getElementById('chkArabic').onchange = (e) => { state.showAr = e.target.checked; save(); loadReaderVerses(); };
+    document.getElementById('chkBangla').onchange = (e) => { state.showBn = e.target.checked; save(); loadReaderVerses(); };
+    document.getElementById('playBtn').onclick = () => {
+      if (!audioPlayer.src) return loadAudio(state.type, state.num, true);
+      if (audioPlayer.paused) audioPlayer.play().then(() => { document.getElementById('playBtn').textContent = 'বিরতি'; });
+      else { audioPlayer.pause(); document.getElementById('playBtn').textContent = 'চালু করুন'; }
+    };
+    document.getElementById('prevBtn').onclick = () => loadAudio(state.type, Math.max(1, state.num - 1), true);
+    document.getElementById('nextBtn').onclick = () => loadAudio(state.type, state.num + 1 > (state.type === 'para' ? 30 : 114) ? 1 : state.num + 1, true);
+    document.getElementById('repeatBtn').onclick = () => {
+      state.repeat = !state.repeat;
+      audioPlayer.loop = state.repeat;
+      document.getElementById('repeatBtn').textContent = state.repeat ? 'রিপিট: চালু' : 'রিপিট: বন্ধ';
+      save();
+    };
+    document.getElementById('speedSelect').onchange = (e) => { state.speed = Number(e.target.value); audioPlayer.playbackRate = state.speed; save(); };
+    audioPlayer.ontimeupdate = () => {
+      if (!Number.isFinite(audioPlayer.duration) || audioPlayer.duration <= 0) return;
+      document.getElementById('progressBar').value = String(Math.floor((audioPlayer.currentTime / audioPlayer.duration) * 1000));
+      document.getElementById('curTime').textContent = fmtTime(audioPlayer.currentTime);
+      document.getElementById('durTime').textContent = fmtTime(audioPlayer.duration);
+    };
+    document.getElementById('progressBar').oninput = (e) => {
+      if (Number.isFinite(audioPlayer.duration) && audioPlayer.duration > 0) {
+        audioPlayer.currentTime = (Number(e.target.value) / 1000) * audioPlayer.duration;
+      }
+    };
+
+    // Boot
+    updateNetBadge();
+    applyHeaderPortrait();
+    renderReciterSelect();
+    populateReaderSelect();
+    renderAudioGrid();
+    renderQaida();
+    renderNamazAndWudu();
+    renderLocalFiles();
+    audioPlayer.loop = Boolean(state.repeat);
+    document.getElementById('repeatBtn').textContent = state.repeat ? 'রিপিট: চালু' : 'রিপিট: বন্ধ';
+    document.getElementById('speedSelect').value = String(state.speed);
+    document.getElementById('chkArabic').checked = Boolean(state.showAr);
+    document.getElementById('chkBangla').checked = Boolean(state.showBn);
+    setTab(state.tab);
+  </script>
+</body>
+</html>
+```
